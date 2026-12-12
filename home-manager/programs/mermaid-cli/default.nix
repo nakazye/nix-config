@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   chromePath =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     else "${pkgs.chromium}/bin/chromium";
   mmdc-wrapped = pkgs.writeShellScriptBin "mmdc" ''

@@ -110,13 +110,13 @@
         (lib.mkIf (systemType == "wsl") {
           nixswitch = "sudo nixos-rebuild switch --flake ~/nix-config#wsl-nixos && home-manager switch --flake ~/nix-config#nixos@wsl-nixos";
         })
-        (lib.mkIf pkgs.stdenv.isDarwin {
+        (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
           # macOS用
           ls = "ls -G";
           ll = "ls -lG";
           la = "ls -laG";
         })
-        (lib.mkIf pkgs.stdenv.isLinux {
+        (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           # Linux用
           ls = "ls --color";
           ll = "ls -l --color";
