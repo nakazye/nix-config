@@ -19,7 +19,7 @@ Nixフレークベースのマルチプラットフォーム設定リポジト�
 ## 開発コマンド
 
 ```bash
-nix fmt                        # alejandraでフォーマット
+nix fmt .                      # alejandraでフォーマット（Nix 2.25以降はパス必須）
 nix flake check                # 設定の評価・検証（再構築前の確認）
 nix flake update [input名]     # 依存更新（input名省略で全更新）
 ```
