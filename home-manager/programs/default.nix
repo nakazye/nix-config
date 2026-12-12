@@ -51,7 +51,7 @@
       ./ghostty
       ./homerow
       ./jankyborders
-      ./jordanbaird-ice
+      ./thaw
       ./hammerspoon
       ./mucommander
       ./notunes

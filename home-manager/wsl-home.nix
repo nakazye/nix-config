@@ -16,7 +16,7 @@
     ./programs/alt-tab
     ./programs/discord
     ./programs/doll
-    ./programs/jordanbaird-ice
+    ./programs/thaw
     ./programs/notunes
     ./programs/orion
     ./programs/raycast
