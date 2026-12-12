@@ -37,17 +37,8 @@ in {
   home.activation.weztermCodesign = lib.hm.dag.entryAfter ["copyApps"] ''
     weztermIdentity="$(/usr/bin/security find-identity -p codesigning 2>/dev/null \
       | /usr/bin/awk 'index($0, "\"${signingIdentity}\"") {print $2; exit}')"
-    # バンドルのルートに実行ファイルが並ぶ構成のため、バンドル内のまま署名すると
-    # バンドル全体の署名扱いになり失敗する。外にコピーして署名してから戻す
     weztermResign() {
-      local tmp rc
-      tmp="$(mktemp -d)" || return 1
-      run cp "${appDir}/wezterm-gui" "$tmp/wezterm-gui" \
-        && run /usr/bin/codesign --force --sign "$weztermIdentity" "$tmp/wezterm-gui" \
-        && run mv -f "$tmp/wezterm-gui" "${appDir}/wezterm-gui"
-      rc=$?
-      rm -rf "$tmp"
-      return $rc
+      run /usr/bin/codesign --force --sign "$weztermIdentity" "${appDir}"
     }
     if [[ ! -d "${appDir}" ]]; then
       :
