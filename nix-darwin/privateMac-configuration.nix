@@ -8,11 +8,9 @@
     "/System/Applications/Apps.app"
   ];
 
-  # nixpkgsに存在しない/brew-nixで問題があるアプリはHomebrewで管理
+  # privateMacのみで使うGUIアプリ（共通分はcommon.nix）
   homebrew.casks = [
-    "1password"
-    "atok"
-    "hammerspoon"
+    "discord"
     "evernote"
   ];
 }

@@ -26,12 +26,9 @@ in {
 
   system.primaryUser = username;
 
-  # nixpkgsに存在しない/brew-nixで問題があるアプリはHomebrewで管理
+  # businessMacのみで使うGUIアプリ（共通分はcommon.nix）
   homebrew.casks = [
-    "1password"
-    "atok"
     "aws-vpn-client"
-    "hammerspoon"
   ];
 
   # 企業環境での既存ID競合対応

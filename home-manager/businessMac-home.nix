@@ -11,11 +11,6 @@
     ./programs/default.nix
   ];
 
-  # businessMacでは無効化
-  disabledModules = [
-    ./programs/discord # 業務用マシンでは不要
-  ];
-
   nixpkgs = {
     overlays = [
       outputs.overlays.additions

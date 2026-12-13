@@ -13,15 +13,7 @@
 
   # WSLではGUIアプリ不要
   disabledModules = [
-    ./programs/alt-tab
-    ./programs/discord
-    ./programs/doll
-    ./programs/thaw
     ./programs/notunes
-    ./programs/orion
-    ./programs/raycast
-    ./programs/slack
-    ./programs/voiceink
   ];
 
   nixpkgs = {

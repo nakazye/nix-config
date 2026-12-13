@@ -16,8 +16,6 @@
     </preferences>
   '';
 in {
-  home.packages = [pkgs.brewCasks.mucommander];
-
   # muCommanderは終了時に設定ファイルを上書き保存するため、読み取り専用シンボリック
   # リンク（home.file）は使えない。書き込み可能な実体として配置し、home-manager
   # switchの度に再適用する（宣言的ベースライン）。

@@ -37,28 +37,14 @@
     ++ lib.optionals (systemType != "wsl") [
       ./_1password-cli
       ./_7zz
-      ./alt-tab
-      ./claude-desktop
-      ./anki
-      ./chatgpt
       ./chawan
       ./cmux
-      ./codex-app
       ./copilot
-      ./discord
-      ./doll
-      ./drawio
       ./ghostty
-      ./homerow
       ./jankyborders
-      ./thaw
       ./hammerspoon
       ./mucommander
       ./notunes
-      ./orion
-      ./raycast
-      ./slack
-      ./voiceink
       ./wezterm
     ]
     ++ [

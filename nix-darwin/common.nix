@@ -84,6 +84,30 @@
       # 新しいHomebrewでは--cleanupに--forceが必要
       extraFlags = ["--force"];
     };
+    # macOSのGUIアプリはHomebrew caskで管理する（Emacs・WezTermはNix）。
+    # Nix（copyApps）で入れると、switchのたびにアプリ自身の更新を旧版で上書きし
+    # （RaycastのDB破損など）、起動中のバンドル差し替えで権限も外れやすいため
+    casks = [
+      "1password"
+      "alt-tab"
+      "anki"
+      "atok"
+      "chatgpt"
+      "claude"
+      "cmux"
+      "codex-app"
+      "doll"
+      "drawio"
+      "hammerspoon"
+      "homerow"
+      "mucommander"
+      "notunes"
+      "orion"
+      "raycast"
+      "slack"
+      "thaw"
+      "voiceink"
+    ];
   };
 
   fonts = {
