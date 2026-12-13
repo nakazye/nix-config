@@ -13,14 +13,6 @@
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Homebrew casks as Nix packages (macOS only)
-    brew-nix.url = "github:BatteredBunny/brew-nix";
-    brew-nix.inputs.nixpkgs.follows = "nixpkgs";
-    # brew-nix本家のlockはbrew-apiが古いままなので、自前で追従させる
-    brew-nix.inputs.brew-api.follows = "brew-api";
-    brew-api.url = "github:BatteredBunny/brew-api";
-    brew-api.flake = false;
-
     # Nixvim - Neovim configuration in Nix
     nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
@@ -33,7 +25,6 @@
     nixos-wsl,
     nix-darwin,
     home-manager,
-    brew-nix,
     nixvim,
     ...
   } @ inputs: let
@@ -76,10 +67,9 @@
     };
 
     homeConfigurations = let
-      # macOS用pkgs（brew-nix overlay適用）
+      # macOS用pkgs（GUIアプリはnix-darwinのHomebrew caskで管理）
       pkgs-darwin = import nixpkgs {
         system = "aarch64-darwin";
-        overlays = [brew-nix.overlays.default];
         config.allowUnfree = true;
       };
       # nixpkgs-unstable（claude-code等、最新版が必要なパッケージ用）

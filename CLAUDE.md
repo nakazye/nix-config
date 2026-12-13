@@ -28,7 +28,7 @@ nix flake update [input名]     # 依存更新（input名省略で全更新）
 
 - **プラットフォーム分岐**: `systemType`変数（`wsl` / `privateMac` / `businessMac`）で判定
 - **モジュール無効化**: 各Home設定で`disabledModules`を使用
-- **パッケージソース**: nixpkgs（メイン）、nixpkgs-unstable（最新版必要時）、brew-nix（macOS GUIアプリ）
+- **パッケージソース**: nixpkgs（メイン）、nixpkgs-unstable（最新版必要時）、Homebrew cask（macOS GUIアプリ。`nix-darwin/common.nix`。Emacs・WezTermのみNix）
 - **Claude Code設定**: `~/.claude`を直接編集せず`home-manager/programs/claude-code/`で管理
 
 ## トラブルシューティング
