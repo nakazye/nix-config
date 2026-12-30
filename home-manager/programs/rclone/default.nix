@@ -144,6 +144,19 @@ in {
     };
   };
 
+  # Linux: 前回のrcloneが異常終了してFUSEマウントだけが残っていると、
+  # モジュール標準のExecStartPre(mkdir -p)が「Transport endpoint is not connected」
+  # で失敗し、再起動が延々失敗する。起動前に残骸を遅延アンマウントしておく
+  # （先頭の"-"でマウントされていない場合の失敗は無視する）。
+  # モジュール側は文字列で定義していてリストとマージできないため、
+  # mkForceで元のmkdirも含めて定義し直す
+  systemd.user.services."rclone-mount:Private.note.private@dropbox" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    Service.ExecStartPre = lib.mkForce [
+      "-/run/wrappers/bin/fusermount3 -uz ${noteMountPoint}"
+      "${lib.getExe' pkgs.coreutils "mkdir"} -p ${noteMountPoint}"
+    ];
+  };
+
   # rclone.confを生成するサービスが動く前にトークンを用意する
   home.activation.rcloneToken =
     lib.hm.dag.entryBetween

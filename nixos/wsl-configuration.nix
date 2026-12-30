@@ -40,6 +40,11 @@
   # GUIアプリの.desktopをWSLgに渡し、Windowsのスタートメニューに登録する
   wsl.startMenuLaunchers = true;
 
+  # setuid付きのfusermount/fusermount3を/run/wrappers/binに用意する。
+  # これが無いとrclone mount(FUSE)が停止時にアンマウントできず、
+  # 「Transport endpoint is not connected」な壊れたマウントが残る
+  programs.fuse.enable = true;
+
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
