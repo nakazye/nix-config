@@ -43,7 +43,7 @@
   };
 
   home.packages = with pkgs; [
-    mozc
+    emacs-mozc # mozc_emacs_helper（mozc_serverは依存として入る）
     noto-fonts-color-emoji
   ];
 
